@@ -25,8 +25,8 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/examen'
     runs-on: ubuntu-latest
     env:
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_ORG_ID: team_vHKPWEX8ROV2UA9PnpJaVjvF
+      VERCEL_PROJECT_ID: prj_gc7gU6nTDupqKnt4bwU8NKQeTfHO
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
