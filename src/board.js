@@ -7,6 +7,12 @@ export const columns = {
 
 export const priorities = ["alta", "media", "baja"];
 export const pointsOf = (tasks) => tasks.reduce((sum, item) => sum + item.points, 0);
+
+export function sprintProgress(tasks) {
+  const total = pointsOf(tasks);
+  const done = pointsOf(tasks.filter((task) => task.status === "done"));
+  return { total, done, percentage: total ? Math.round((done * 100) / total) : 0 };
+}
 export const createId = () => crypto.randomUUID?.() ?? Array.from(
   crypto.getRandomValues(new Uint8Array(16)), (n) => n.toString(16).padStart(2, "0"),
 ).join("");

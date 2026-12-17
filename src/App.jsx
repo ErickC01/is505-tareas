@@ -2,14 +2,12 @@ import { useState, useRef, useEffect } from "react";
 import Form, { Failure } from "./components/Form.jsx";
 import Filters from "./components/FilterButton.jsx";
 import Todo from "./components/Todo.jsx";
-import { columns, pointsOf, moveTask, sample, withoutSprint, updateItem, workload } from "./board.js";
+import { columns, pointsOf, moveTask, sample, sprintProgress, withoutSprint, updateItem, workload } from "./board.js";
 import { loadWorkspace, saveWorkspace } from "./store.js";
 
 function Summary({ sprint, tasks, backlog, edit }) {
-  const total = pointsOf(tasks);
+  const { total, done: finished, percentage } = sprintProgress(tasks);
   const done = tasks.filter((task) => task.status === "done");
-  const finished = pointsOf(done);
-  const percentage = total ? Math.round(finished * 100 / total) : 0;
   const working = tasks.filter((task) => task.status === "doing").length;
   return (
     <section className="summary" aria-label="Progreso del sprint">

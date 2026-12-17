@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.github
+.vercel
+.env*
+*.log
+*.local
+.data
+supabase/.temp

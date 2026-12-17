@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { moveTask, pointsOf, sample, updateItem, withoutSprint, workload } from "./board.js";
+import { moveTask, pointsOf, sample, sprintProgress, updateItem, withoutSprint, workload } from "./board.js";
 
 test("Planificar una historia reasigna el sprint y conserva su estimación", () => {
   const { tasks, sprints } = sample();
@@ -29,6 +29,20 @@ test("Eliminar un sprint devuelve las historias al backlog sin cambiar otro spri
       assert.deepEqual(result, item);
     }
   }
+});
+
+test("Marcar una historia del sprint como terminada sube el porcentaje de avance", () => {
+  const { tasks, sprints } = sample();
+  const [current, other] = sprints;
+  const inSprint = (list, id) => list.filter((task) => task.sprintId === id && task.status !== "backlog");
+  const before = sprintProgress(inSprint(tasks, current.id));
+  const story = inSprint(tasks, current.id).find((task) => task.status !== "done");
+  const updated = updateItem(tasks, moveTask(story, "done", current.id));
+  const after = sprintProgress(inSprint(updated, current.id));
+  assert.equal(after.total, before.total);
+  assert.equal(after.done, before.done + story.points);
+  assert.ok(after.percentage > before.percentage);
+  assert.deepEqual(sprintProgress(inSprint(updated, other.id)), sprintProgress(inSprint(tasks, other.id)));
 });
 
 test("La carga por responsable excluye el backlog y distingue puntos de historias", () => {
